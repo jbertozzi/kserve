@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: opt-base-chat-template
+  namespace: kserve-lab-models
+data:
+  chat.jinja: |-
+    {%- for message in messages -%}
+      {%- if loop.last and message['role'] == 'user' -%}
+        {{- message['content'] -}}
+      {%- else -%}
+        {{- message['role'] ~ ': ' ~ message['content'] ~ '\n' -}}
+      {%- endif -%}
+    {%- endfor -%}

@@ -1,0 +1,13 @@
+# Keep runtime artifacts and environment credentials out of the handoff.
+*.log
+*.tgz
+.env
+.env.*
+*.pem
+*.key
+kubeconfig*
+*.local.yaml
+*.secret.yaml
+.phase*-artifacts/
+.phase*-source/
+.DS_Store

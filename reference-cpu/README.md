@@ -1,0 +1,7 @@
+# Référence du labo CPU — ne pas appliquer en production
+
+Ces fichiers conservent le preset CPU et les deux exemples, à utiliser **un modèle à la fois**. Ils ciblent le namespace `kserve-lab-models` du cluster de labo. `phase4-verify.sh [opt|qwen]` utilise le kubecontext `kserve-lab` et vérifie l'endpoint de l'API du labo avant de faire un port-forward temporaire.
+
+La validation initiale sur Kubernetes **v1.36.4**, KServe **v0.21.0**, LWS **v0.10.0** et vLLM CPU **v0.21.0** a réellement généré du texte avec OPT-125M puis Qwen2.5-0.5B-Instruct en FP32, TP=1 / PP=3, un réplica. Les trois rôles Gloo et les trois téléchargements HF sur `emptyDir` ont été vérifiés. OPT a généré 16 tokens ; Qwen a répondu `Paris` via l'API de chat et `La capitale de la France est Paris.` via Pi. La validation Qwen initiale a utilisé un contexte de 512 tokens, sans outils. Le manifeste CPU conservé ici inclut des réglages de labo ultérieurs (contexte 16k et parseur Hermes) : ne pas extrapoler à partir du premier test.
+
+Deux diagnostics utiles : le runtime CPU n'avait pas d'entrée passwd pour l'UID 1000 (`LOGNAME` et un cache Torch inscriptible ont résolu le démarrage) ; `VLLM_CPU_KVCACHE_SPACE` écrasait `--kv-cache-memory-bytes` dans vLLM v0.21.0, d'où un OOM avec Qwen. Le preset utilise maintenant uniquement l'option CLI. Le quota `inotify` de Kind rootless a aussi limité le démarrage de contrôleurs et le suivi de logs ; il est propre au labo et ne justifie pas un changement automatique de l'hôte en production.

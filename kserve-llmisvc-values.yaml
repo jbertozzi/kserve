@@ -1,0 +1,20 @@
+# Reference from the validated lab: use only for a dedicated LLMISVC installation
+# or after a reviewed Helm diff. Do not apply to a shared release as-is.
+kserve:
+  certManager:
+    enabled: true
+  controller:
+    deploymentMode: Standard
+    gateway:
+      disableIngressCreation: true
+      ingressGateway:
+        enableGatewayApi: false
+        createGateway: false
+  storage:
+    enableModelcar: false
+    tag: v0.21.0@sha256:3a3a6a8053478c8d8d90f96fc5e54c1892c07784102dda70104374d4f89a3672
+  llmisvc:
+    createGIECRDs: false
+    controller:
+      tag: v0.21.0@sha256:be2261cc76509324d80a5b9998cd35c9d9e8d681453f21223c37fe0b5ea9f52c
+      imagePullPolicy: IfNotPresent

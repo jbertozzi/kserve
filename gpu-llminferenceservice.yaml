@@ -1,0 +1,16 @@
+# Template: replace the namespace, object name and BOTH model fields before applying.
+apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceService
+metadata:
+  name: replace-me-model
+  namespace: kserve-llm
+spec:
+  replicas: 1
+  model:
+    uri: hf://REPLACE_ME_OWNER/REPLACE_ME_REPO:REPLACE_ME_COMMIT_SHA
+    name: REPLACE_ME_OWNER/REPLACE_ME_REPO
+  parallelism:
+    tensor: 2
+    pipeline: 3
+  # Non-null enables LWS and selects the PP preset. Leave DP and router unset.
+  worker: {}

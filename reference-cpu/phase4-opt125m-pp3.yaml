@@ -1,0 +1,30 @@
+apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceService
+metadata:
+  name: opt125m-pp3
+  namespace: kserve-lab-models
+spec:
+  replicas: 1
+  model:
+    uri: hf://facebook/opt-125m:27dcfa74d334bc871f3234de431e71c6eeba5dd6
+    name: facebook/opt-125m
+  parallelism:
+    tensor: 1
+    pipeline: 3
+  # OPT has no tokenizer chat template; Qwen doesn't need this override.
+  template:
+    volumes:
+      - name: opt-chat-template
+        configMap:
+          name: opt-base-chat-template
+    containers:
+      - name: main
+        env:
+          - name: KSERVE_LAB_CHAT_TEMPLATE
+            value: /etc/vllm/chat.jinja
+        volumeMounts:
+          - mountPath: /etc/vllm
+            name: opt-chat-template
+            readOnly: true
+  # Non-null enables the native worker path and selects the PP preset.
+  worker: {}
